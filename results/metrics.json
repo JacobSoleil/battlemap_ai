@@ -1,0 +1,218 @@
+{
+ "nlp": {
+  "template_test": {
+   "n": 1500,
+   "setting_accuracy": 0.9986666666666667,
+   "flag_micro_f1": 0.9922264301375324
+  },
+  "handwritten": {
+   "n": 77,
+   "setting_accuracy": 0.948051948051948,
+   "setting_macro_f1": 0.9469197469197469,
+   "flag_micro_f1": 0.9393939393939394,
+   "flag_exact_match": 0.8441558441558441,
+   "per_flag_f1": {
+    "river": 0.9375,
+    "lake": 0.9523809523809523,
+    "road": 0.96,
+    "bridge": 1.0,
+    "building": 0.896551724137931,
+    "clutter": 0.967741935483871,
+    "dense": 0.9,
+    "sparse": 0.8888888888888888
+   },
+   "misclassified_settings": [
+    [
+     "Open farmland, a dusty track and one lonely farmhouse",
+     "plains",
+     "swamp"
+    ],
+    [
+     "Field battle by a river, stone bridge in the middle",
+     "plains",
+     "tundra"
+    ],
+    [
+     "Dry canyon floor with a dried-out river bed",
+     "desert",
+     "volcano"
+    ],
+    [
+     "Blizzard on the ice plains, a lone hut",
+     "tundra",
+     "plains"
+    ]
+   ],
+   "negation_prompts": {
+    "n": 9,
+    "flag_exact_match": 0.8888888888888888
+   },
+   "ablation_no_negation_handling": {
+    "flag_micro_f1": 0.9246231155778895,
+    "flag_exact_match": 0.8181818181818182,
+    "negation_prompts_exact": 0.7777777777777778
+   }
+  }
+ },
+ "tile_model": {
+  "uniform_over_legal_tiles": {
+   "nll": 1.9964092281124497,
+   "acc": NaN,
+   "perplexity": 7.362571262974439
+  },
+  "frequency_given_setting_and_coarse": {
+   "nll": 0.9053693516074116,
+   "acc": 0.6960234579968105,
+   "perplexity": 2.4728451037186563
+  },
+  "markov_left_up_given_setting_and_coarse": {
+   "nll": 0.6439907760593505,
+   "acc": 0.792890580791193,
+   "perplexity": 1.9040644318602677
+  },
+  "mlp_ours": {
+   "nll": 0.5527791976928711,
+   "acc": 0.8141056638715983,
+   "perplexity": 1.7380767706322273
+  },
+  "n_test_tiles": 97195
+ },
+ "samples": {
+  "reference_designer_tree_cluster_size": 6.328895849647612,
+  "mlp_ours": {
+   "tile_histogram_js_divergence": 0.0035211333113623405,
+   "neighbour_agreement_abs_error": 0.0209010035394923,
+   "tree_cluster_mean_size": 7.040192926045016
+  },
+  "frequency_baseline": {
+   "tile_histogram_js_divergence": 0.002253562465479722,
+   "neighbour_agreement_abs_error": 0.15327805035142544,
+   "tree_cluster_mean_size": 2.550389755011136
+  },
+  "markov_baseline": {
+   "tile_histogram_js_divergence": 0.002319696651144585,
+   "neighbour_agreement_abs_error": 0.043790221433891045,
+   "tree_cluster_mean_size": 5.841375150784077
+  }
+ },
+ "conditioning": {
+  "forest_tree_fraction_neutral": 0.5377083333333333,
+  "forest_tree_fraction_dense": 0.6605555555555557,
+  "forest_tree_fraction_sparse": 0.3285,
+  "dungeon_prop_fraction_no_clutter": 0.021919662981569124,
+  "dungeon_prop_fraction_clutter": 0.08498237676350369
+ },
+ "repair": {
+  "maps": 150,
+  "disconnected_before_repair": 0.64,
+  "disconnected_after_repair": 0.0,
+  "mean_tiles_changed_fraction": 0.011182540192347844
+ },
+ "pipeline": {
+  "ratio_exact_fraction": 1.0,
+  "ratios_tested": [
+   "1:1",
+   "4:3",
+   "3:2",
+   "16:9",
+   "16:10",
+   "21:9",
+   "9:16",
+   "2:1",
+   "1.5",
+   "5:4"
+  ],
+  "same_seed_identical": true,
+  "prompt_adherence": {
+   "pred": {
+    "river": 1.0,
+    "lake": 0.9090909090909091,
+    "road": 1.0,
+    "bridge": 1.0,
+    "building": 1.0,
+    "clutter": 1.0,
+    "dense": null,
+    "sparse": null
+   },
+   "gold": {
+    "river": 1.0,
+    "lake": 0.9696969696969697,
+    "road": 1.0,
+    "bridge": 1.0,
+    "building": 1.0,
+    "clutter": 1.0,
+    "dense": null,
+    "sparse": null
+   }
+  },
+  "prompt_adherence_overall": {
+   "pred": 0.9879518072289156,
+   "gold": 0.9959839357429718
+  },
+  "unrequested_bridge_rate": {
+   "pred": 0.0,
+   "gold": 0.0
+  },
+  "mean_generation_seconds_px12": 0.09906901322401963,
+  "mean_generation_seconds_px48": 0.2286144256591797
+ },
+ "training_history": [
+  {
+   "epoch": 1,
+   "train_nll": 0.6128353476524353,
+   "seconds": 11.13446855545044,
+   "val_nll": 0.5663158297538757,
+   "val_acc": 0.8072683723000614
+  },
+  {
+   "epoch": 2,
+   "train_nll": 0.5734829306602478,
+   "seconds": 21.979594469070435,
+   "val_nll": 0.5559954643249512,
+   "val_acc": 0.8094516395701296
+  },
+  {
+   "epoch": 3,
+   "train_nll": 0.563351571559906,
+   "seconds": 33.0594048500061,
+   "val_nll": 0.5517964959144592,
+   "val_acc": 0.8117196939186468
+  },
+  {
+   "epoch": 4,
+   "train_nll": 0.5560223460197449,
+   "seconds": 43.85914468765259,
+   "val_nll": 0.5497506856918335,
+   "val_acc": 0.8126629501663947
+  },
+  {
+   "epoch": 5,
+   "train_nll": 0.5491366982460022,
+   "seconds": 54.89548945426941,
+   "val_nll": 0.5480570793151855,
+   "val_acc": 0.8131186807130594
+  },
+  {
+   "epoch": 6,
+   "train_nll": 0.5424367189407349,
+   "seconds": 65.77529406547546,
+   "val_nll": 0.5480926632881165,
+   "val_acc": 0.8131822710218962
+  },
+  {
+   "epoch": 7,
+   "train_nll": 0.5366962552070618,
+   "seconds": 77.11496567726135,
+   "val_nll": 0.5478559732437134,
+   "val_acc": 0.8130868855586408
+  },
+  {
+   "epoch": 8,
+   "train_nll": 0.5326246023178101,
+   "seconds": 88.30116438865662,
+   "val_nll": 0.5487850308418274,
+   "val_acc": 0.8129491065561608
+  }
+ ],
+ "eval_seconds": 63.74195408821106
+}
